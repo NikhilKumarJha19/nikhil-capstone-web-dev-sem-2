@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Expense Tracker</title>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">Smart Expense Tracker</span>
+      </div>
+      <div class="header-badge">Personal Finance</div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN WRAPPER ===== -->
+  <main class="main">
+
+    <!-- ===== DASHBOARD CARDS ===== -->
+    <section class="dashboard" aria-label="Financial Summary">
+      <div class="card card--balance">
+        <p class="card-label">Total Balance</p>
+        <h2 class="card-amount" id="totalBalance">₹0.00</h2>
+        <div class="card-bar">
+          <div class="card-bar-fill" id="balanceBar"></div>
+        </div>
+      </div>
+      <div class="card card--income">
+        <p class="card-label">↑ Income</p>
+        <h2 class="card-amount" id="totalIncome">₹0.00</h2>
+      </div>
+      <div class="card card--expense">
+        <p class="card-label">↓ Expenses</p>
+        <h2 class="card-amount" id="totalExpenses">₹0.00</h2>
+      </div>
+    </section>
+
+    <!-- ===== CONTENT GRID ===== -->
+    <div class="content-grid">
+
+      <!-- LEFT: Form + Chart -->
+      <div class="left-panel">
+
+        <!-- ADD TRANSACTION FORM -->
+        <section class="panel form-panel" aria-label="Add Transaction">
+          <h3 class="panel-title">Add Transaction</h3>
+
+          <!-- Type Toggle -->
+          <div class="type-toggle" role="group" aria-label="Transaction Type">
+            <button class="toggle-btn active" id="btnExpense" data-type="expense">Expense</button>
+            <button class="toggle-btn" id="btnIncome" data-type="income">Income</button>
+          </div>
+
+          <!-- Description -->
+          <div class="field">
+            <label class="field-label" for="description">Description</label>
+            <input class="field-input" type="text" id="description" placeholder="e.g. Grocery run…" autocomplete="off" />
+          </div>
+
+          <!-- Amount -->
+          <div class="field">
+            <label class="field-label" for="amount">Amount (₹)</label>
+            <input class="field-input" type="number" id="amount" placeholder="0.00" min="0" step="0.01" />
+          </div>
+
+          <!-- Category -->
+          <div class="field">
+            <label class="field-label" for="category">Category</label>
+            <select class="field-input field-select" id="category">
+              <option value="" disabled selected>Select category</option>
+              <option value="Food">🍔 Food</option>
+              <option value="Travel">✈️ Travel</option>
+              <option value="Shopping">🛍️ Shopping</option>
+              <option value="Bills">💡 Bills</option>
+              <option value="Salary">💼 Salary</option>
+              <option value="Others">📦 Others</option>
+            </select>
+          </div>
+
+          <!-- Date -->
+          <div class="field">
+            <label class="field-label" for="date">Date</label>
+            <input class="field-input" type="date" id="date" />
+          </div>
+
+          <button class="btn-add" id="btnAdd">+ Add Transaction</button>
+
+          <!-- Error message -->
+          <p class="form-error hidden" id="formError">Please fill in all fields correctly.</p>
+        </section>
+
+        <!-- CHART -->
+        <section class="panel chart-panel" aria-label="Expense Breakdown">
+          <h3 class="panel-title">Expense Breakdown</h3>
+          <div class="chart-container">
+            <canvas id="expenseChart"></canvas>
+          </div>
+          <p class="chart-empty hidden" id="chartEmpty">No expense data yet.</p>
+        </section>
+
+      </div>
+
+      <!-- RIGHT: Transaction List -->
+      <div class="right-panel">
+        <section class="panel list-panel" aria-label="Transaction History">
+          <div class="list-header">
+            <h3 class="panel-title">Transactions</h3>
+            <button class="btn-clear" id="btnClear" title="Clear all transactions">Clear All</button>
+          </div>
+
+          <!-- Filter bar -->
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="income">Income</button>
+            <button class="filter-btn" data-filter="expense">Expense</button>
+          </div>
+
+          <!-- Transaction list -->
+          <ul class="tx-list" id="txList" role="list">
+            <!-- Populated by JS -->
+          </ul>
+
+          <!-- Empty state -->
+          <div class="empty-state hidden" id="emptyState">
+            <div class="empty-icon">💸</div>
+            <p class="empty-title">No transactions yet</p>
+            <p class="empty-sub">Add your first income or expense to get started.</p>
+          </div>
+        </section>
+      </div>
+
+    </div><!-- /content-grid -->
+
+  </main>
+
+  <footer class="footer">
+    <p>Smart Expense Tracker &copy; 2025 &nbsp;·&nbsp; Data stored locally in your browser</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
